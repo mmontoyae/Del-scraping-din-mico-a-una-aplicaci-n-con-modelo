@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.streamlit/
+# La base y el modelo se regeneran con los scripts; se dejan como evidencia opcional.
