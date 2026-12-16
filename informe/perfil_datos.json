@@ -1,0 +1,113 @@
+{
+  "generado_en": "2026-12-10T22:08:18.692039+00:00",
+  "registros": 1000,
+  "columnas": 16,
+  "upc_distintos": 1000,
+  "duplicados_por_upc": 0,
+  "faltantes_por_columna": {
+    "upc": 0,
+    "titulo": 0,
+    "categoria": 0,
+    "precio_excl_imp": 0,
+    "precio_incl_imp": 0,
+    "impuesto": 0,
+    "rating": 0,
+    "stock_disponible": 0,
+    "num_resenas": 0,
+    "largo_descripcion": 0,
+    "largo_titulo": 0,
+    "url_detalle": 0,
+    "fuente": 0,
+    "primera_captura": 0,
+    "ultima_captura": 0,
+    "run_id": 0
+  },
+  "numericas": {
+    "precio_incl_imp": {
+      "min": 10.0,
+      "max": 59.99,
+      "media": 35.07,
+      "mediana": 35.980000000000004,
+      "desv_std": 14.447
+    },
+    "precio_excl_imp": {
+      "min": 10.0,
+      "max": 59.99,
+      "media": 35.07,
+      "mediana": 35.980000000000004,
+      "desv_std": 14.447
+    },
+    "impuesto": {
+      "min": 0.0,
+      "max": 0.0,
+      "media": 0.0,
+      "mediana": 0.0,
+      "desv_std": 0.0
+    },
+    "rating": {
+      "min": 1.0,
+      "max": 5.0,
+      "media": 2.923,
+      "mediana": 3.0,
+      "desv_std": 1.435
+    },
+    "stock_disponible": {
+      "min": 1.0,
+      "max": 22.0,
+      "media": 8.585,
+      "mediana": 7.0,
+      "desv_std": 5.655
+    },
+    "num_resenas": {
+      "min": 0.0,
+      "max": 0.0,
+      "media": 0.0,
+      "mediana": 0.0,
+      "desv_std": 0.0
+    },
+    "largo_descripcion": {
+      "min": 0.0,
+      "max": 8646.0,
+      "media": 1431.628,
+      "mediana": 1348.5,
+      "desv_std": 669.324
+    },
+    "largo_titulo": {
+      "min": 2.0,
+      "max": 204.0,
+      "media": 39.097,
+      "mediana": 35.0,
+      "desv_std": 25.753
+    }
+  },
+  "categorias": {
+    "total": 50,
+    "top10": {
+      "Default": 152,
+      "Nonfiction": 110,
+      "Sequential Art": 75,
+      "Add a comment": 67,
+      "Fiction": 65,
+      "Young Adult": 54,
+      "Fantasy": 48,
+      "Romance": 35,
+      "Mystery": 32,
+      "Food and Drink": 30
+    }
+  },
+  "rating_distribucion": {
+    "1": 226,
+    "2": 196,
+    "3": 203,
+    "4": 179,
+    "5": 196
+  },
+  "fuera_de_rango": {
+    "precio_incl_imp": 0,
+    "rating": 0,
+    "stock_disponible": 0,
+    "num_resenas": 0
+  },
+  "registros_finales": 1000,
+  "descartados_en_limpieza": 0
+}

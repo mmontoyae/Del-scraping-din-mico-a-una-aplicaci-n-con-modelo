@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BI Grupo 07 - Estimador de precio de libros</title>
+  <style>
+    :root { --azul:#16324f; --azul2:#1f4e79; --bg:#f3f5f8; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg);
+           margin:0; color:#1b2733; }
+    .wrap { max-width:560px; margin:40px auto; padding:0 16px; }
+    .card { background:#fff; border-radius:14px; padding:28px 26px;
+            box-shadow:0 6px 24px rgba(16,40,64,.08); }
+    h1 { font-size:1.35rem; margin:0 0 4px; color:var(--azul); }
+    p.sub { margin:0 0 20px; font-size:.9rem; color:#64748b; }
+    label { display:block; font-size:.82rem; font-weight:600; margin:14px 0 5px; }
+    input, select { width:100%; padding:10px 12px; border:1px solid #cdd7e1;
+                    border-radius:8px; font-size:.95rem; }
+    button { margin-top:22px; width:100%; padding:12px; border:0; border-radius:9px;
+             background:var(--azul2); color:#fff; font-size:1rem; font-weight:600;
+             cursor:pointer; }
+    button:hover { background:var(--azul); }
+    .res { margin-top:22px; padding:18px; border-radius:10px; background:#eef4fb;
+           text-align:center; display:none; }
+    .res .precio { font-size:2rem; font-weight:700; color:var(--azul); }
+    .res small { color:#64748b; }
+    .foot { text-align:center; margin-top:18px; font-size:.78rem; color:#94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Estimador de precio de libros</h1>
+      <p class="sub">La app envia los datos al backend, que carga el modelo entrenado
+        y devuelve el precio estimado. Grupo 07 &middot; Inteligencia de Negocios (UPSE).</p>
+
+      <label for="categoria">Categoria</label>
+      <select id="categoria"></select>
+
+      <label for="rating">Calificacion (1 a 5 estrellas)</label>
+      <input type="number" id="rating" min="1" max="5" value="4">
+
+      <label for="stock">Stock disponible</label>
+      <input type="number" id="stock" min="0" value="15">
+
+      <label for="ldesc">Largo de la descripcion (caracteres)</label>
+      <input type="number" id="ldesc" min="0" value="600">
+
+      <label for="ltit">Largo del titulo (caracteres)</label>
+      <input type="number" id="ltit" min="0" value="25">
+
+      <button onclick="predecir()">Estimar precio</button>
+
+      <div class="res" id="res">
+        <div class="precio" id="precio">--</div>
+        <small id="detalle"></small>
+      </div>
+    </div>
+    <div class="foot">Backend: FastAPI + modelo scikit-learn (joblib)</div>
+  </div>
+
+<script>
+const API = location.origin;
+
+async function cargarCategorias() {
+  try {
+    const r = await fetch(API + "/categorias");
+    const d = await r.json();
+    const sel = document.getElementById("categoria");
+    d.categorias.forEach(c => {
+      const o = document.createElement("option");
+      o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+  } catch (e) { console.error(e); }
+}
+
+async function predecir() {
+  const cuerpo = {
+    categoria: document.getElementById("categoria").value,
+    rating: +document.getElementById("rating").value,
+    stock_disponible: +document.getElementById("stock").value,
+    largo_descripcion: +document.getElementById("ldesc").value,
+    largo_titulo: +document.getElementById("ltit").value
+  };
+  const r = await fetch(API + "/predecir", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(cuerpo)
+  });
+  const d = await r.json();
+  document.getElementById("res").style.display = "block";
+  document.getElementById("precio").textContent = d.precio_estimado + " " + d.moneda;
+  document.getElementById("detalle").textContent =
+    "Categoria: " + cuerpo.categoria + " | Rating: " + cuerpo.rating;
+}
+
+cargarCategorias();
+</script>
+</body>
+</html>

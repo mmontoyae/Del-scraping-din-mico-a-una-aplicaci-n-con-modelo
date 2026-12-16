@@ -1,0 +1,26 @@
+{
+  "generado_en": "2026-12-10T22:08:54.042577+00:00",
+  "n_registros": 1000,
+  "particion": {
+    "train": 800,
+    "test": 200
+  },
+  "linea_base": {
+    "MAE": 12.915290500000001,
+    "RMSE": 14.86678607424954
+  },
+  "modelos": {
+    "LinearRegression": {
+      "MAE": 13.102680048242332,
+      "RMSE": 15.379977005205742,
+      "R2": -0.07068080132137511
+    },
+    "RandomForest": {
+      "MAE": 13.368760333333334,
+      "RMSE": 15.568471319974797,
+      "R2": -0.0970857773987659
+    }
+  },
+  "modelo_elegido": "LinearRegression",
+  "mejora_MAE_vs_base_%": -1.45
+}
